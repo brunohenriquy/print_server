@@ -1,5 +1,10 @@
 #! /bin/bash
+set -euo pipefail
 
-docker buildx build --platform linux/amd64,linux/arm64 -t brunohenriquy/print_server:latest .
+VERSION="$(tr -d '[:space:]' < VERSION)"
 
-docker push brunohenriquy/print_server:latest
+docker buildx build --platform linux/amd64,linux/arm64 \
+  --build-arg VERSION="${VERSION}" \
+  -t brunohenriquy/print_server:latest \
+  -t "brunohenriquy/print_server:${VERSION}" \
+  --push .

@@ -1,8 +1,12 @@
 FROM python:3.12-slim
 
+ARG VERSION=1.0.0
+LABEL org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.source="https://github.com/brunohenriquy/print_server"
+
 WORKDIR /app
 
-COPY server.py .
+COPY VERSION server.py .
 
 RUN apt update && \
     apt install -y cups-client libcups2-dev python3-pip gcc && \
